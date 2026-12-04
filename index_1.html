@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OUTREACH ADS — Complete User Guide</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #070b0a;
+      --bg-elevated: #0c1412;
+      --card: #101a17;
+      --card-soft: #15221e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f2f7f5;
+      --text-secondary: #a8bbb4;
+      --text-muted: #6e857d;
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.13);
+      --accent-border: rgba(16, 185, 129, 0.32);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.12);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.30);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.12);
+      --danger-border: rgba(244, 63, 94, 0.30);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(640px 280px at 50% -70px, rgba(16, 185, 129, 0.18), transparent 72%),
+        radial-gradient(500px 220px at 90% 10%, rgba(56, 189, 248, 0.08), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 10, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399, #38bdf8);
+      transition: width 0.12s linear;
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+
+    .clear-btn.visible {
+      display: grid;
+    }
+
+    /* Chips */
+    .chips-rail {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chips-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-2);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+
+    /* Hero Banner Card */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(16, 26, 23, 0.96) 55%);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.26;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(7, 11, 10, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      scroll-margin-top: 152px;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .sec-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .sec-intro {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Steps & Lists */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-2);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-body {
+      font-size: 13.2px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+
+    .step-body strong {
+      color: var(--text);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.2px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bullet-list li strong {
+      color: var(--text);
+    }
+
+    /* Screen Glossary Key-Value Box */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+    }
+
+    .kv-key {
+      font-size: 12.6px;
+      font-weight: 750;
+      color: var(--accent-2);
+      margin-bottom: 2px;
+    }
+
+    .kv-val {
+      font-size: 12.7px;
+      color: var(--text-secondary);
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 11px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+
+    .callout-tip {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #c7f9e5;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: #fde68a;
+    }
+
+    .callout-info {
+      background: var(--info-soft);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #bae6fd;
+    }
+
+    /* Interactive Mini Comparison Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .sub-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .sub-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sub-card p {
+      margin: 0;
+      font-size: 12.6px;
+      color: var(--text-secondary);
+    }
+
+    /* Pills & UI Tokens */
+    code, .ui-btn {
+      font-family: var(--mono);
+      font-size: 11.4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e2f5ee;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ui-btn {
+      font-family: var(--font);
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--accent-border);
+      color: var(--accent-2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .b-green { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .b-blue  { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); }
+    .b-amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
+    .b-red   { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.32); }
+
+    /* Plans Interactive Cards */
+    .plans-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .plan-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .plan-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-2);
+    }
+
+    .plan-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      border-radius: 13px;
+      padding: 13px;
+    }
+
+    .plan-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 10px 0 8px;
+    }
+
+    .pm-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .pm-v {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pm-k {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Commands Table */
+    .cmd-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+    }
+
+    .cmd-desc {
+      font-size: 12.6px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Footer note */
+    .footer-card {
+      margin-top: 14px;
+      text-align: center;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-card a {
+      color: var(--accent-2);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(7, 11, 10, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      gap: 9px;
+    }
+
+    .btn-top {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: 0;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%) translateY(16px);
+      background: #10b981;
+      color: #03150e;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8" stroke-opacity="0.45"></circle>
+              <path d="M12 12L19 5"></path>
+              <path d="M14 5h5v5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title" id="uiBrandTitle">OUTREACH ADS • USER GUIDE</div>
+            <div class="brand-sub" id="uiBrandSub">Step-by-Step User Manual</div>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="hi" type="button">हिन्दी</button>
+          <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search guide (e.g. Fast speed, Auto Hard, Slowmode, OTP)..." autocomplete="off" />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear">×</button>
+      </div>
+
+      <nav class="chips-rail" id="chipsRail"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" id="heroCard"></section>
+    <div class="cards-stack" id="cardsStack"></div>
+    <div class="empty-state" id="emptyState"></div>
+    <div class="footer-card" id="footerCard"></div>
+  </main>
+
+  <div class="toast" id="toast">Ready</div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="topBtn" class="btn-top" type="button">↑ Top</button>
+      <button id="closeBtn" class="btn-primary" type="button">Back to Bot</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#070b0a");
+          if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#070b0a");
+        } catch (_) {}
+      }
+
+      const I18N = {
+        en: {
+          brandTitle: "OUTREACH ADS • USER GUIDE",
+          brandSub: "Step-by-Step User Manual",
+          searchPlaceholder: "Search anything (e.g. Fast speed, Auto Hard, Slowmode, OTP, /details)...",
+          noResults: 'No matching guide found for "<strong id="emptyQuery"></strong>". Try another keyword or clear search.',
+          topBtn: "↑ Top",
+          closeBtn: "CLOSE & RETURN TO BOT",
+          toastMsg: "Tip: Open this guide anytime from the Bot Menu",
+          hero: {
+            badge: "COMPLETE USER HANDBOOK",
+            title: "How to Use Outreach Ads Bot — Every Screen & Button Explained",
+            desc: "Everything you need as a user: how to connect your Telegram accounts with OTP Keypad, create multiple ads, make delivery super fast with Auto Hard Mode, understand every text label on screen, configure Group-Only messages, and track live counts in your Log Group.",
+            stats: [
+              { val: "Auto Hard 10s", lbl: "Fast Repeat Mode" },
+              { val: "Up to 20 Ads", lbl: "Multi-Ad Slots" },
+              { val: "0 Error Spam", lbl: "Auto Restrictions" }
+            ]
+          },
+          footer: 'Need PRO/VIP upgrades or help? Contact Support: <a href="https://t.me/kenganos" target="_blank">@kenganos</a> • Type <code>/cancel</code> in bot chat anytime to stop an input prompt.',
+          chips: [
+            { id: "sec-start", label: "Quick Start" },
+            { id: "sec-dash", label: "Dashboard Text" },
+            { id: "sec-acc", label: "Accounts & OTP" },
+            { id: "sec-ads", label: "Ads & Run Modes" },
+            { id: "sec-speed", label: "Make It Fast" },
+            { id: "sec-groups", label: "Groups & Colors" },
+            { id: "sec-terms", label: "Group Screen Labels" },
+            { id: "sec-restrict", label: "Group-Only & Restrictions" },
+            { id: "sec-auto", label: "Auto Join & Reply" },
+            { id: "sec-logs", label: "Logs & /details" },
+            { id: "sec-plans", label: "Plans" },
+            { id: "sec-cmds", label: "Commands & FAQ" }
+          ],
+          plans: {
+            free: {
+              name: "Free Trial",
+              acc: "1",
+              ads: "3 Slots",
+              days: "3 Days",
+              minInt: "5m",
+              note: "Starts automatically when you first press /start. Lets you host 1 Telegram alt account, configure 3 ad slots, test Smart Pacing and Log Group stats for 3 days."
+            },
+            pro: {
+              name: "PRO Plan",
+              acc: "6",
+              ads: "12 Slots",
+              days: "28 Days",
+              minInt: "2m",
+              note: "Host up to 6 Telegram accounts and run 12 active ads (2 ads per account) for 28 days — ideal for parallel posting across multiple accounts."
+            },
+            vip: {
+              name: "VIP Plan",
+              acc: "10",
+              ads: "20 Slots",
+              days: "38 Days",
+              minInt: "1m",
+              note: "Full power: 10 hosted accounts and 20 ad slots (2 ads per account) for 38 days with 1-minute minimum cycle speed and full multi-account rotation."
+            }
+          },
+          sections: [
+            {
+              id: "sec-start", num: "01", tag: "Setup", title: "5-Step Quick Start (From Zero to Live Ads)",
+              intro: "Follow these 5 steps in order to start broadcasting in under 3 minutes:",
+              html: `
+                <ul class="step-list">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>Start &amp; Join Required Channels:</strong> Send <code>/start</code>. If a channel join gate appears, join the listed channel(s) first and tap <span class="ui-btn">Dashboard</span>.</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>Connect an Account:</strong> Tap <span class="ui-btn">Add account</span> → send your phone number with country code (e.g. <code>+919811012345</code>) → tap OTP digits on the inline keypad → tap <span class="ui-btn">Verify OTP</span>.</div></li>
+                  <li class="step-item"><span class="step-badge">3</span><div class="step-body"><strong>Create Your Ad(s):</strong> Open <span class="ui-btn">Set Ads</span> (or <span class="ui-btn">Manage Ads</span>) → choose <strong>Send Ad</strong> (rich text) or <strong>Forward Ad</strong> (channel post link with photo/video/custom emojis).</div></li>
+                  <li class="step-item"><span class="step-badge">4</span><div class="step-body"><strong>Load &amp; Scan Target Groups:</strong> Open <span class="ui-btn">Groups &amp; Limits</span> → tap <span class="ui-btn">Load Presets</span> or <span class="ui-btn">Sync Joined Forums</span> → tap <span class="ui-btn">Scan Restrictions</span> so groups get sorted automatically.</div></li>
+                  <li class="step-item"><span class="step-badge">5</span><div class="step-body"><strong>Set Speed &amp; Start:</strong> Open <span class="ui-btn">Interval &amp; Delays</span> → pick <span class="ui-btn">Auto Safe Mode</span> or <span class="ui-btn">Auto Hard Mode</span> → go back to Dashboard and tap <span class="ui-btn">Run Ads</span>!</div></li>
+                </ul>`
+            },
+            {
+              id: "sec-dash", num: "02", tag: "Screen Guide", title: "Dashboard Screen Text Explained",
+              intro: "Not sure what each line on your Main Dashboard means? Here is the exact meaning of every text shown on screen:",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Hosted Accounts: 1/10</div><div class="kv-val">Shows how many Telegram alt accounts you currently have connected vs the maximum allowed by your plan. Tap <span class="ui-btn">Accounts</span> to manage or add more.</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisements: 3/20 (Mix / Rotate)</div><div class="kv-val">How many ads you created vs your plan slot limit, plus the current Multi-Ad mode (<code>Mix / Rotate</code>, <code>All Parallel</code>, or <code>Single Primary</code>).</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisement status: running / stopped</div><div class="kv-val"><span class="badge b-green">running</span> means the background scheduler is actively sending to due groups. <span class="badge b-red">stopped</span> means paused — tap <span class="ui-btn">Run Ads</span> or <span class="ui-btn">Stop Ads</span> to toggle anytime.</div></div>
+                  <div class="kv-row"><div class="kv-key">Pacing: Auto Safe / Auto Hard (10s) / 5 minutes</div><div class="kv-val">Shows which speed engine is active right now. Change it inside <span class="ui-btn">Interval &amp; Delays</span>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Active Ads (3): Promo A, Ad #2...</div><div class="kv-val">Lists the exact names of all ads currently enabled to send.</div></div>
+                  <div class="kv-row"><div class="kv-key">Current plan: Free Trial / pro / vip</div><div class="kv-val">Displays your active tier. Tap <span class="ui-btn">Go Premium</span> to compare higher account/ad capacities.</div></div>
+                </div>`
+            },
+            {
+              id: "sec-acc", num: "03", tag: "Accounts", title: "How Hosted Accounts Work (OTP Keypad, 2FA & Logout)",
+              intro: "Ads are sent directly from your hosted Telegram user accounts — never from the bot itself — so marketplace groups treat them like real users.",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Phone Format:</strong> Always start with <code>+</code> and country code (e.g. <code>+14155551234</code> or <code>+919811012345</code>).</li>
+                  <li><strong>Why use the OTP Keypad (and NOT type in chat):</strong> If you type your Telegram login code inside Telegram chat, Telegram sees the shared code and invalidates it immediately. Always tap digits using the <code>0–9</code> buttons (use <code>Del</code> to fix a digit) and press <span class="ui-btn">Verify OTP</span>.</li>
+                  <li><strong>2FA Password:</strong> If your account uses Two-Step Verification, send your cloud password when asked. Your session string stays encrypted.</li>
+                  <li><strong>Account Status Text on Screen:</strong>
+                    <br>• <span class="badge b-green">Ready</span> = Connected &amp; actively sending.
+                    <br>• <span class="badge b-amber">Paused</span> = Temporarily disabled by you (tap <span class="ui-btn">Activate</span> to resume).
+                    <br>• <span class="badge b-red">Cooldown / FloodWait</span> = Telegram put a temporary wait on that one account; the bot pauses only that account safely until the countdown reaches 0, while your other accounts keep working!</li>
+                  <li><strong>Primary / Logout (<span class="ui-btn">Remove</span>):</strong> Tap any hosted account to set it as <strong>Primary</strong>, pause it, or tap <strong>Remove</strong> to disconnect and log out completely.</li>
+                </ul>`
+            },
+            {
+              id: "sec-ads", num: "04", tag: "Campaigns", title: "Set Ads, Modes & Multi-Ad Routing Explained",
+              intro: "Create different ads for different products/niches and choose exactly how each ad behaves:",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Send Ad Mode <span class="badge b-green">Text Only</span></h4>
+                    <p>Posts fresh formatted text (bold, italic, underline, mono, quotes, spoilers, links). Supports <strong>Human behaviour</strong>, which invisibly makes every sent message unique so anti-spam filters don't block duplicate text. <em>Note: Animated custom emojis in Send mode only show if your sender alt account has Telegram Premium.</em></p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Forward Ad Mode <span class="badge b-blue">Media + Emojis</span></h4>
+                    <p>Paste a public channel post link (<code>https://t.me/channel/123</code>). Sends photos, videos, albums &amp; animated custom emojis even if your alt account does NOT have Telegram Premium! Make sure <em>Restrict saving content</em> is OFF on that source channel.</p>
+                  </div>
+                </div>
+                <div class="kv-list" style="margin-top:11px;">
+                  <div class="kv-row"><div class="kv-key">Rename Ad (Custom Name)</div><div class="kv-val">Name your slot (e.g. <code>Insta Unban</code>) so you can immediately tell which ad fired on your Dashboard and Log Group.</div></div>
+                  <div class="kv-row"><div class="kv-key">Acc: Auto / Specific Account</div><div class="kv-val">Leave on <strong>Auto</strong> to spread across all active accounts, or tap <span class="ui-btn">Acc</span> to lock an ad to one specific Telegram account.</div></div>
+                  <div class="kv-row"><div class="kv-key">Groups: All Eligible vs Selected Only</div><div class="kv-val">Choose <code>All Eligible Groups</code> or tap <code>Selected Only</code> to pick exact checkboxes for this ad. Filter tabs (<code>All OK</code>, <code>Restricted</code>, <code>Forums</code>) show each group's restriction tag! <em>Note: Groups with a Group-Only Custom Ad are automatically hidden here.</em></div></div>
+                  <div class="kv-row"><div class="kv-key">Select Topic (Instagram / Telegram / General...)</div><div class="kv-val">In forum groups with multiple channels/topics, the bot automatically picks matching topics (like <code>Instagram Services</code> or <code>Currency Exchanges</code>) or falls back to <code>General Chat</code>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Run Modes: Mix vs All Parallel vs Single</div><div class="kv-val">• <strong>Mix / Rotate:</strong> Sends Ad #1 to Group A, Ad #2 to Group B, and rotates each round cleanly.<br>• <strong>All Enabled Parallel:</strong> Runs every enabled ad independently on its target groups.<br>• <strong>Single Primary Ad:</strong> Runs only your first enabled ad.</div></div>
+                </div>`
+            },
+            {
+              id: "sec-speed", num: "05", tag: "Speed Control", title: "How Pacing Works & How to Make Posting Super Fast",
+              intro: "Understanding the difference between Cycle Interval & Group Delay — and how to boost sending speed:",
+              html: `
+                <div class="kv-list" style="margin-bottom:10px;">
+                  <div class="kv-row"><div class="kv-key">What is "Cycle Interval"?</div><div class="kv-val">How long the bot waits before posting to the <strong>same group again</strong> (if that group doesn't have its own Telegram Slowmode or Custom Limit).</div></div>
+                  <div class="kv-row"><div class="kv-key">What is "Group Delay" (Send delay / Forward delay)?</div><div class="kv-val">The gap between <strong>Group A → Group B → Group C</strong> in one wave. Setting <code>30sec</code> Forward delay means max ~2 forwarded groups/minute per account; setting <code>2sec</code> or using Auto modes is much faster!</div></div>
+                </div>
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Safe Mode <span class="badge b-green">Best Safety</span></h4>
+                    <p>Automatically chooses a balanced <code>2–12s</code> gap between groups based on your group &amp; account count, scales cycle repeat times safely, and keeps Slowmode buffers intact.</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Hard Mode <span class="badge b-amber">Fastest (10s)</span></h4>
+                    <p>Uses a super-fast <code>1–2s</code> gap between groups so ALL unrestricted groups are covered every minute and repeat every <code>10s</code>! Slowmode/Rule cooldown groups still respect their exact limit (+2s margin) so you don't hit SlowModeWait.</p>
+                  </div>
+                </div>
+                <div class="callout callout-tip"><strong>3 Ways to Make Your Bot Faster Right Now:</strong><br>
+                1. Go to <span class="ui-btn">Interval &amp; Delays</span> and tap <span class="ui-btn">Auto Hard Mode</span> (instant 10s unrestricted speed).<br>
+                2. Inside any unrestricted group → <span class="ui-btn">Set Limit</span> → tap <span class="ui-btn">1s</span> or <span class="ui-btn">10s</span> (Buffer auto-switches to 0s).<br>
+                3. Host more alt accounts — multiple accounts send in parallel simultaneously!</div>`
+            },
+            {
+              id: "sec-groups", num: "06", tag: "Groups", title: "Groups & Limits — Buttons, Colors & 8 Sections",
+              intro: "Open Groups & Limits to sync, enable/disable, and filter groups by their real permissions:",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Button Color Meaning:</strong>
+                    <br>• <span class="badge b-green">Green</span> = Group Enabled / Forum Topic Selected (bot WILL post here).
+                    <br>• <span class="badge b-blue">Blue</span> = Forum Topic Unselected (tap to turn Green and select it).
+                    <br>• <span class="badge b-red">Red / [Locked]</span> = Group Disabled by you, or topic locked/closed by group admins (automatically skipped).</li>
+                  <li><strong>Quick Setup Buttons:</strong>
+                    <br>• <span class="ui-btn">Load Presets</span> — Adds ready-to-use marketplace groups immediately.
+                    <br>• <span class="ui-btn">Sync Joined Forums</span> — Scans all supergroups &amp; forums your hosted account has already joined and imports their topics + slowmode rules!
+                    <br>• <span class="ui-btn">Scan Restrictions</span> — Live-checks permissions across all groups so restricted groups sort cleanly into sections.
+                    <br>• <span class="ui-btn">Add Community</span> — Paste <code>@username</code>, <code>t.me/...</code>, or invite link (multiple lines allowed).
+                    <br>• <span class="ui-btn">Bulk Topic Match</span> — Picks matching topics (e.g. Instagram / Exchanges) across all forum groups in one tap.</li>
+                  <li><strong>What the 8 Section Filters Mean:</strong>
+                    <br><code>All</code> (everything) • <code>Normal</code> (unrestricted regular groups) • <code>Forums</code> (topic-based groups) • <code>No-Fwd</code> (forwarding disabled) • <code>No-Img</code> (images/media blocked) • <code>Slow</code> (has Slowmode/rule/custom delay) • <code>Group-Only</code> (running a custom message just for that group) • <code>Blocked/Paid</code> (read-only or Stars-gated, auto-skipped).</li>
+                </ul>`
+            },
+            {
+              id: "sec-terms", num: "07", tag: "Screen Labels", title: "Every Label on the Group Screen Decoded",
+              intro: "When you open any group inside Groups & Limits, here is what every single text & tag means and how to change it:",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">API Slowmode: 15m (or 0s)</div><div class="kv-val">Official slowmode timer set by that group's Telegram admins. The bot waits at least this long to prevent SlowMode errors.</div></div>
+                  <div class="kv-row"><div class="kv-key">Rule Hint: 30m (or 0s)</div><div class="kv-val">Extra cooldown automatically detected from the group's pinned rules message or moderation bot warnings (e.g. "only 1 ad every 30 min").</div></div>
+                  <div class="kv-row"><div class="kv-key">Custom Override: Auto / 10s / 20m</div><div class="kv-val">Your manual timer set via <span class="ui-btn">Set Limit</span>. Leave on <code>Auto</code> to let the bot follow Cycle/Hard Mode/Slowmode automatically, or tap <code>1s</code>, <code>10s</code>, <code>20s</code>, <code>1m+</code>, or <code>Custom (sec / min)</code>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Buffer: +60s / +0s (Buf 0s • Buf 15s • Buf 60s)</div><div class="kv-val">Safety seconds added on top of Slowmode/Custom timers so you don't post 1 second too early. Note: tapping <code>1s</code>–<code>30s</code> presets automatically sets Buffer to <code>0s</code> for exact fast timing!</div></div>
+                  <div class="kv-row"><div class="kv-key">Source Tags: [API], [rule], [custom], [cycle], [auto-safe], [auto-hard]</div><div class="kv-val">Shows <em>why</em> the bot chose that next wait time (for example, <code>Next: 15m 2s [API]</code> means group's 15m Slowmode controlled the wait; <code>Next: 10s [auto-hard]</code> means Auto Hard Mode 10s applied).</div></div>
+                  <div class="kv-row"><div class="kv-key">Permissions Badges: [NoFwd->Txt] • [NoImg->Txt] • [Group-Only] • [Blocked] • [PaidStars]</div><div class="kv-val">Shows exact chat restrictions detected during Scan or sending. Tap <span class="ui-btn">Detect Restrictions &amp; Activity</span> inside <span class="ui-btn">Set Group Ad / Mode</span> to refresh live member count, restrictions, and <code>msg/s</code> / <code>msgs/day</code> speed!</div></div>
+                </div>`
+            },
+            {
+              id: "sec-restrict", num: "08", tag: "Smart Routing", title: "How Restrictions & Group-Only Custom Ads Work",
+              intro: "No more endless failed messages — each group automatically routes according to its restrictions:",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Automatic Caption Extraction (<code>[Auto-Text]</code>):</strong> If a group is tagged <code>No-Fwd</code> (forwarding blocked) or <code>No-Img</code> (media/images blocked) and you run a Forward Ad, the bot automatically extracts your post's clean HTML text caption and sends it as plain text (no media, no forward tag)!</li>
+                  <li><strong>"You can't forward message here, type your message for send in official this group":</strong> You will see this notice inside <span class="ui-btn">Set Group Ad / Mode</span> → <span class="ui-btn">Set Custom Ad for This Group</span> on restricted groups. Type a custom text-only pitch just for that group!</li>
+                  <li><strong>Why Group-Only Groups Disappear from All Active Ads:</strong> Once a group has a <strong>Group-Only Custom Ad</strong>, it is <strong>excluded from All Active Ads</strong> so multiple ads never clash or double-post in that group — only its dedicated Group-Only message sends there! (Switch back to <span class="ui-btn">Use Global Ad (Auto)</span> anytime.)</li>
+                  <li><strong>Read-Only &amp; Paid Stars Chats (<span class="badge b-red">Blocked/Paid</span>):</strong> Groups where writing isn't allowed or require Telegram Stars are automatically moved to <code>Blocked/Paid</code> and skipped so your Log Group isn't flooded with errors. If you later get permission, tap <span class="ui-btn">Re-check / Unblock Group</span>.</li>
+                </ul>`
+            },
+            {
+              id: "sec-auto", num: "09", tag: "Automation", title: "Auto Join & Auto Reply Explained",
+              intro: "Let your hosted accounts join new markets and reply to leads automatically:",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Join Groups &amp; Addlists</h4>
+                    <p>• <strong>Join groups:</strong> Paste up to <code>500</code> <code>@usernames</code>, links, or upload a <code>.txt</code> file.<br>• <strong>Join Add list:</strong> Paste up to <code>6</code> folder links (<code>t.me/addlist/...</code>) to join dozens of chats instantly, sync them into Groups &amp; Limits, and auto-clean folder tabs.</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Reply (DM Leads)</h4>
+                    <p>What does <em>"Auto reply synchronize with Broadcast"</em> mean? When enabled, your hosted alt accounts reply automatically once to incoming private DMs — <strong>only while your Broadcast (<span class="ui-btn">Run Ads</span>) is active</strong>. When you stop ads, Auto Reply pauses too!</p>
+                  </div>
+                </div>`
+            },
+            {
+              id: "sec-logs", num: "10", tag: "Analytics", title: "Log Group Setup & /details Live Reports",
+              intro: "Keep your bot chat clean by routing live broadcast logs to a private group, and read every report metric easily:",
+              html: `
+                <ul class="step-list" style="margin-bottom:10px;">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>Add Bot as Admin:</strong> Create a private Telegram group/channel, add this bot as <strong>Admin</strong> with Send Messages permission.</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>Set Log Group ID:</strong> In the bot tap <span class="ui-btn">Log Group</span> → <span class="ui-btn">Set Chat ID</span> and enter the group ID (starts with <code>-100...</code>) or <code>@username</code>. Tap <span class="ui-btn">Reset to DM</span> anytime to receive logs in private chat again.</div></li>
+                </ul>
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Broadcast Log • Total Msg #1103</div><div class="kv-val">Total messages delivered by your campaign so far, followed by which account(s), Ad names, and Run Mode fired.</div></div>
+                  <div class="kv-row"><div class="kv-key">#12 here • Next: 10s [auto-hard]</div><div class="kv-val">Exact counter of how many times your campaign posted in <em>that specific group</em> + when it is eligible next.</div></div>
+                  <div class="kv-row"><div class="kv-key">Summary: X Sent • Y Waiting • Z Skipped</div><div class="kv-val"><code>Sent</code> = delivered; <code>Waiting</code> = paused safely for SlowMode/FloodWait; <code>Skipped</code> = closed topic or auto-moved to Blocked/Paid.</div></div>
+                  <div class="kv-row"><div class="kv-key">Live /details Command</div><div class="kv-val">Type <code>/details</code> inside your Log Group or Bot DM anytime to get an instant breakdown of Running Status, Active Ads, Pacing, and message counts per group!</div></div>
+                </div>`
+            },
+            {
+              id: "sec-plans", num: "11", tag: "Plans", title: "Subscription Plans & Limits (Free / PRO / VIP)",
+              intro: "Tap a plan below to see exact hosted account limits, active ad slots, validity period, and minimum interval:",
+              isPlans: true
+            },
+            {
+              id: "sec-cmds", num: "12", tag: "Commands & FAQ", title: "Quick Commands, Menu Auto-Refresh & FAQ",
+              intro: "Every command you can use plus quick answers to common user questions:",
+              html: `
+                <div class="cmd-grid" style="margin-bottom:10px;">
+                  <div class="cmd-row"><code>/start</code><div class="cmd-desc">Open the Welcome screen &amp; fresh Main Dashboard</div></div>
+                  <div class="cmd-row"><code>/details</code><div class="cmd-desc">Show live campaign status, active ads &amp; per-group message counts (DM or Log Group)</div></div>
+                  <div class="cmd-row"><code>/cancel</code><div class="cmd-desc">Cancel any pending input prompt (OTP, Ad setup, Group link, Custom limit)</div></div>
+                </div>
+                <ul class="bullet-list">
+                  <li><strong>Why did tapping an old button send a new Dashboard at the bottom?</strong> Whenever a new broadcast announcement arrives below your old menu, tapping any button on that older menu deletes the stale panel and brings a fresh Dashboard to the bottom so you don't have to scroll!</li>
+                  <li><strong>Does data get lost if internet disconnects?</strong> No — all accounts, ads, group overrides, cooldown timers, and sent counts stay saved in local storage + backups and automatically resume where they left off.</li>
+                  <li><strong>Can I delete my Telegram account from the bot?</strong> Yes — open <span class="ui-btn">Accounts</span> → tap the account → tap <span class="ui-btn">Remove</span> to log out and wipe its encrypted session immediately.</li>
+                </ul>`
+            }
+          ]
+        },
+        hi: {
+          brandTitle: "OUTREACH ADS • यूज़र गाइड",
+          brandSub: "स्टेप-बाय-स्टेप यूज़र मैनुअल",
+          searchPlaceholder: "खोजें (जैसे तेज़ स्पीड, Auto Hard, Slowmode, OTP, /details)...",
+          noResults: '"<strong id="emptyQuery"></strong>" से जुड़ा कोई सेक्शन नहीं मिला। कोई दूसरा शब्द लिखकर देखें।',
+          topBtn: "↑ ऊपर",
+          closeBtn: "बंद करें और बॉट पर लौटें",
+          toastMsg: "टिप: यह गाइड आप बॉट मेनू से कभी भी खोल सकते हैं",
+          hero: {
+            badge: "कम्प्लीट यूज़र हैंडबुक",
+            title: "Outreach Ads Bot कैसे चलाएं — हर स्क्रीन और बटन की पूरी जानकारी",
+            desc: "पूरी यूज़र गाइड: OTP कीपैड से Telegram अकाउंट कैसे जोड़ें, मल्टीपल Ads कैसे लगाएं, Auto Hard (10s) से स्पीड तेज़ कैसे करें, स्क्रीन पर दिखने वाले हर शब्द का क्या मतलब है, Group-Only मैसेज कैसे लगाएं और Log Group में /details कैसे देखें।",
+            stats: [
+              { val: "Auto Hard 10s", lbl: "सुपर फास्ट मोड" },
+              { val: "20 Ads तक", lbl: "मल्टी-एड स्लॉट्स" },
+              { val: "0 एरर स्पैम", lbl: "स्मार्ट रिस्ट्रिक्शन्स" }
+            ]
+          },
+          footer: 'PRO/VIP प्लान या सहायता के लिए संपर्क करें: <a href="https://t.me/kenganos" target="_blank">@kenganos</a> • किसी भी इनपुट को बीच में रोकने के लिए बॉट चैट में <code>/cancel</code> भेजें।',
+          chips: [
+            { id: "sec-start", label: "शुरुआत" },
+            { id: "sec-dash", label: "Dashboard स्क्रीन" },
+            { id: "sec-acc", label: "अकाउंट और OTP" },
+            { id: "sec-ads", label: "Ads और रूटिंग" },
+            { id: "sec-speed", label: "तेज़ कैसे करें" },
+            { id: "sec-groups", label: "ग्रुप्स और रंग" },
+            { id: "sec-terms", label: "स्क्रीन के शब्द" },
+            { id: "sec-restrict", label: "Group-Only और नियम" },
+            { id: "sec-auto", label: "Auto Join / Reply" },
+            { id: "sec-logs", label: "लॉग्स और /details" },
+            { id: "sec-plans", label: "प्लान्स" },
+            { id: "sec-cmds", label: "कमांड्स और FAQ" }
+          ],
+          plans: {
+            free: {
+              name: "Free Trial (फ्री ट्रायल)",
+              acc: "1",
+              ads: "3 स्लॉट",
+              days: "3 दिन",
+              minInt: "5m",
+              note: "पहली बार /start दबाने पर अपने आप शुरू हो जाता है। 3 दिनों तक 1 Telegram अकाउंट होस्ट करें, 3 अलग-अलग Ads बनाएं और लाइव Log Group रिपोर्ट टेस्ट करें।"
+            },
+            pro: {
+              name: "PRO प्लान",
+              acc: "6",
+              ads: "12 स्लॉट",
+              days: "28 दिन",
+              minInt: "2m",
+              note: "पूरे 28 दिनों के लिए 6 Telegram अकाउंट्स और 12 सक्रिय Ads (हर अकाउंट पर 2 Ads)। अलग-अलग अकाउंट्स पर एक साथ पैरेलल चलाने के लिए बेस्ट।"
+            },
+            vip: {
+              name: "VIP प्लान",
+              acc: "10",
+              ads: "20 स्लॉट",
+              days: "38 दिन",
+              minInt: "1m",
+              note: "मैक्सिमम पावर: 38 दिनों के लिए 10 अकाउंट्स और 20 Ads एक साथ (हर अकाउंट पर 2 Ads), 1 मिनट मिनिमम इंटरवल और फुल मल्टी-अकाउंट रोटेशन।"
+            }
+          },
+          sections: [
+            {
+              id: "sec-start", num: "01", tag: "शुरुआत", title: "5 आसान स्टेप्स में बॉट चलाना शुरू करें",
+              intro: "सिर्फ 3 मिनट में अपना पहला ऑटोमैटिक एडवरटाइज़िंग कैम्पेन लाइव करें:",
+              html: `
+                <ul class="step-list">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>Start और चैनल जॉइन:</strong> बॉट को <code>/start</code> भेजें। अगर चैनल जॉइन करने की स्क्रीन आए तो दिए गए चैनल जॉइन करके <span class="ui-btn">Dashboard</span> दबाएं।</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>अकाउंट जोड़ें:</strong> <span class="ui-btn">Add account</span> दबाएं → देश के कोड के साथ नंबर लिखें (जैसे <code>+919811012345</code>) → स्क्रीन वाले कीपैड से OTP दबाकर <span class="ui-btn">Verify OTP</span> करें।</div></li>
+                  <li class="step-item"><span class="step-badge">3</span><div class="step-body"><strong>Ad तैयार करें:</strong> <span class="ui-btn">Set Ads</span> / <span class="ui-btn">Manage Ads</span> खोलें → टेक्स्ट के लिए <strong>Send Ad</strong> या चैनल पोस्ट (फोटो/वीडियो/इमोजी) के लिए <strong>Forward Ad</strong> चुनें।</div></li>
+                  <li class="step-item"><span class="step-badge">4</span><div class="step-body"><strong>ग्रुप्स लोड और स्कैन करें:</strong> <span class="ui-btn">Groups &amp; Limits</span> में <span class="ui-btn">Load Presets</span> या <span class="ui-btn">Sync Joined Forums</span> दबाएं → फिर <span class="ui-btn">Scan Restrictions</span> चलाएं।</div></li>
+                  <li class="step-item"><span class="step-badge">5</span><div class="step-body"><strong>स्पीड चुनें और Run करें:</strong> <span class="ui-btn">Interval &amp; Delays</span> में <span class="ui-btn">Auto Safe Mode</span> या <span class="ui-btn">Auto Hard Mode</span> सेट करें → Dashboard पर आकर <span class="ui-btn">Run Ads</span> दबा दें!</div></li>
+                </ul>`
+            },
+            {
+              id: "sec-dash", num: "02", tag: "स्क्रीन गाइड", title: "Dashboard पर लिखे हर टेक्स्ट का क्या मतलब है?",
+              intro: "बॉट खोलते ही मुख्य स्क्रीन (Dashboard) पर दिखने वाली हर लाइन का आसान मतलब:",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Hosted Accounts: 1/10</div><div class="kv-val">आपके कितने Telegram अकाउंट जुड़े हैं और आपके प्लान में अधिकतम कितने जुड़ सकते हैं। जोड़ने या हटाने के लिए <span class="ui-btn">Accounts</span> दबाएं।</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisements: 3/20 (Mix / Rotate)</div><div class="kv-val">कितने Ads सेट हैं और अभी कौन-सा मल्टी-एड मोड (<code>Mix / Rotate</code>, <code>All Parallel</code> या <code>Single Primary</code>) चालू है।</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisement status: running / stopped</div><div class="kv-val"><span class="badge b-green">running</span> मतलब बॉट अभी ग्रुप्स में Ads भेज रहा है। <span class="badge b-red">stopped</span> मतलब रुका है — चालू/बंद करने के लिए <span class="ui-btn">Run Ads</span> / <span class="ui-btn">Stop Ads</span> दबाएं।</div></div>
+                  <div class="kv-row"><div class="kv-key">Pacing: Auto Safe / Auto Hard (10s) / 5 minutes</div><div class="kv-val">अभी किस रफ़्तार से मैसेज जा रहे हैं। इसे बदलने के लिए <span class="ui-btn">Interval &amp; Delays</span> खोलें।</div></div>
+                  <div class="kv-row"><div class="kv-key">Active Ads (3): Insta Unban, Ad #2...</div><div class="kv-val">अभी कौन-कौन से नाम वाले Ads सक्रिय हैं जो ग्रुप्स में जाएंगे।</div></div>
+                  <div class="kv-row"><div class="kv-key">Current plan: Free Trial / pro / vip</div><div class="kv-val">आपका मौजूदा प्लान। लिमिट्स देखने के लिए <span class="ui-btn">Go Premium</span> दबाएं।</div></div>
+                </div>`
+            },
+            {
+              id: "sec-acc", num: "03", tag: "अकाउंट्स", title: "Hosted Accounts (OTP कीपैड, 2FA और लॉगआउट)",
+              intro: "मैसेज आपके अपने Telegram alt अकाउंट्स से जाते हैं, बॉट से नहीं — इसलिए ग्रुप्स में वे बिल्कुल असली यूज़र की तरह दिखते हैं:",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>सही नंबर फॉर्मेट:</strong> हमेशा <code>+</code> और देश कोड से शुरू करें (जैसे <code>+919811012345</code>)।</li>
+                  <li><strong>OTP कीपैड ही क्यों इस्तेमाल करें (चैट में टाइप क्यों न करें?):</strong> Telegram सुरक्षा के कारण चैट में शेयर किए गए लॉगिन कोड को तुरंत एक्सपायर कर देता है। इसलिए हमेशा स्क्रीन वाले <code>0–9</code> बटनों से कोड दबाएं (गलती सुधारने के लिए <code>Del</code>) और <span class="ui-btn">Verify OTP</span> दबाएं।</li>
+                  <li><strong>2FA पासवर्ड:</strong> अगर अकाउंट पर Two-Step Verification लगा है, तो पूछने पर पासवर्ड लिखें। सेशन सुरक्षित रूप से एन्क्रिप्ट होकर सेव होता है।</li>
+                  <li><strong>स्क्रीन पर दिखने वाले अकाउंट स्टेटस का मतलब:</strong>
+                    <br>• <span class="badge b-green">Ready</span> = जुड़ा है और Ads भेज रहा है।
+                    <br>• <span class="badge b-amber">Paused</span> = आपने अस्थायी रूप से रोका है (<span class="ui-btn">Activate</span> दबाकर फिर चालू करें)।
+                    <br>• <span class="badge b-red">Cooldown / FloodWait</span> = Telegram ने इस एक अकाउंट पर कुछ देर की लिमिट लगाई है; बॉट केवल इस अकाउंट को सुरक्षित रोकता है — टाइमर खत्म होते ही यह खुद चालू हो जाएगा और बाकी अकाउंट्स चलते रहेंगे!</li>
+                  <li><strong>Primary बनाना या Logout (<span class="ui-btn">Remove</span>) करना:</strong> किसी भी अकाउंट पर टैप करके उसे <strong>Primary</strong> बनाएं, <strong>Pause</strong> करें, या <strong>Remove</strong> दबाकर तुरंत लॉगआउट करें।</li>
+                </ul>`
+            },
+            {
+              id: "sec-ads", num: "04", tag: "कैम्पेन", title: "Set Ads, Send बनाम Forward और Multi-Ad मोड्स",
+              intro: "अलग-अलग सर्विसेज़ के लिए कई Ads बनाएं और कंट्रोल करें कि कौन-सा Ad किस अकाउंट और किस ग्रुप में जाए:",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Send Ad मोड <span class="badge b-green">टेक्स्ट सेफ</span></h4>
+                    <p>हर बार नया टेक्स्ट मैसेज भेजता है (Bold, Italic, Links, Quotes सब सुरक्षित रहते हैं)। इसमें <strong>Human behaviour</strong> ऑन करने से हर मैसेज हल्का यूनिक होकर जाता है जिससे स्पैम फिल्टर ब्लॉक नहीं करता। <em>ध्यान दें: Send मोड में एनिमेटेड इमोजी तभी दिखते हैं जब sender alt अकाउंट में Telegram Premium हो।</em></p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Forward Ad मोड <span class="badge b-blue">मीडिया + इमोजी</span></h4>
+                    <p>किसी पब्लिक चैनल पोस्ट का लिंक (<code>https://t.me/channel/123</code>) डालें। फोटो, वीडियो और एनिमेटेड इमोजी बिना Premium के भी जाते हैं — और जिन ग्रुप्स में फॉरवर्ड/इमेज बंद है वहाँ बॉट अपने आप टेक्स्ट निकालकर भेज देता है! (चैनल में Restrict saving content बंद होना चाहिए।)</p>
+                  </div>
+                </div>
+                <div class="kv-list" style="margin-top:11px;">
+                  <div class="kv-row"><div class="kv-key">Rename Ad (कस्टम नाम)</div><div class="kv-val">हर Ad को पहचानने योग्य नाम दें (जैसे <code>Insta Unban</code>) ताकि Dashboard और लॉग्स में साफ दिखे।</div></div>
+                  <div class="kv-row"><div class="kv-key">Acc: Auto या कोई एक अकाउंट</div><div class="kv-val"><code>Auto</code> रखने पर सभी सक्रिय अकाउंट्स में बारी-बारी बंटता है, या <span class="ui-btn">Acc</span> से किसी एक खास अकाउंट पर लॉक करें।</div></div>
+                  <div class="kv-row"><div class="kv-key">Groups: All Eligible vs Selected Only</div><div class="kv-val">सभी सही ग्रुप्स के लिए <code>All Eligible Groups</code> रखें, या <code>Selected Only</code> चुनकर टिक लगाएं। <em>यहाँ Group-Only Custom Ad और Blocked ग्रुप्स अपने आप छिपे रहते हैं।</em></div></div>
+                  <div class="kv-row"><div class="kv-key">Select Topic (Instagram / Telegram / General...)</div><div class="kv-val">फोरम ग्रुप्स में आपकी चुनी कैटेगरी (जैसे Instagram या Crypto) का टॉपिक बॉट खुद ढूंढ लेता है, वरना General Chat में पोस्ट करता है।</div></div>
+                  <div class="kv-row"><div class="kv-key">3 रन मोड्स: Mix vs All Parallel vs Single</div><div class="kv-val">• <strong>Mix / Rotate:</strong> पहले ग्रुप में Ad #1, दूसरे में Ad #2, और अगले राउंड में बदल-बदल कर भेजता है।<br>• <strong>All Enabled Parallel:</strong> सारे चालू Ads अपने-अपने समय पर एक साथ चलते हैं।<br>• <strong>Single Primary Ad:</strong> केवल पहला Ad चलता है।</div></div>
+                </div>`
+            },
+            {
+              id: "sec-speed", num: "05", tag: "तेज़ स्पीड", title: "स्पीड कैसे काम करती है और इसे Fast कैसे करें?",
+              intro: "स्क्रीन पर Cycle Interval और Group Delay में क्या फर्क है, और मैसेज भेजने की रफ़्तार तुरंत तेज़ कैसे करें:",
+              html: `
+                <div class="kv-list" style="margin-bottom:10px;">
+                  <div class="kv-row"><div class="kv-key">"Cycle Interval" क्या है?</div><div class="kv-val"><strong>एक ही ग्रुप में दोबारा</strong> मैसेज भेजने के बीच का इंतज़ार समय (अगर उस ग्रुप में अपना कोई Slowmode या Custom Limit न लगा हो)।</div></div>
+                  <div class="kv-row"><div class="kv-key">"Group Delay" (Send delay / Forward delay) क्या है?</div><div class="kv-val"><strong>Group A के बाद Group B</strong> में भेजने के बीच का गैप। अगर Forward delay <code>30sec</code> पर है तो 1 मिनट में सिर्फ ~2 ग्रुप्स में जाएगा; <code>2sec</code> या Auto मोड में 1 मिनट में सभी ग्रुप्स कवर हो जाते हैं!</div></div>
+                </div>
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Safe Mode <span class="badge b-green">सुरक्षित</span></h4>
+                    <p>आपके ग्रुप्स और अकाउंट्स की संख्या के हिसाब से सेफ <code>2–12s</code> का गैप और सुरक्षित रिपीट टाइम खुद सेट करता है, और Slowmode बफर का ध्यान रखता है।</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Hard Mode <span class="badge b-amber">सबसे तेज़ (10s)</span></h4>
+                    <p>बिना रुके <code>1–2s</code> के गैप से हर मिनट सभी अनरिस्ट्रिक्टेड ग्रुप्स में मैसेज भेजता है और हर <strong><code>10s</code></strong> में रिपीट करता है! जिन ग्रुप्स में Slowmode/लिमिट है वहाँ उनकी असली लिमिट (+2s) मानी जाती है।</p>
+                  </div>
+                </div>
+                <div class="callout callout-tip"><strong>बॉट को तुरंत FAST करने के 3 आसान तरीके:</strong><br>
+                1. <span class="ui-btn">Interval &amp; Delays</span> खोलकर <span class="ui-btn">Auto Hard Mode</span> दबाएं (अनरिस्ट्रिक्टेड ग्रुप्स हर 10s में चलेंगे)।<br>
+                2. किसी खास ग्रुप को बहुत तेज़ करने के लिए ग्रुप → <span class="ui-btn">Set Limit</span> → <span class="ui-btn">1s</span> या <span class="ui-btn">10s</span> दबाएं (Buffer अपने आप 0s हो जाएगा)।<br>
+                3. ज़्यादा alt अकाउंट्स जोड़ें — कई अकाउंट्स एक साथ समानांतर (Parallel) भेजते हैं!</div>`
+            },
+            {
+              id: "sec-groups", num: "06", tag: "ग्रुप्स", title: "Groups & Limits — बटन, रंग और 8 सेक्शन",
+              intro: "अपने सभी टार्गेट ग्रुप्स और फोरम्स को कंट्रोल करने के लिए हर रंग और बटन का मतलब समझें:",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>रंगों का क्या मतलब है?</strong>
+                    <br>• <span class="badge b-green">हरा (Green)</span> = ग्रुप चालू है / यह Topic सिलेक्टेड है (Ads इसमें जाएंगे)।
+                    <br>• <span class="badge b-blue">नीला (Blue)</span> = Topic अभी सिलेक्ट नहीं है (टैप करते ही हरा हो जाएगा)।
+                    <br>• <span class="badge b-red">लाल (Red) / [Locked]</span> = आपने ग्रुप बंद किया है, या ग्रुप एडमिन ने वह Topic लॉक कर दिया है (ऑटो-स्किप होता है)।</li>
+                  <li><strong>ज़रूरी बटनों का काम:</strong>
+                    <br>• <span class="ui-btn">Load Presets</span> — बने-बनाए मार्केटप्लेस ग्रुप्स तुरंत लिस्ट में जोड़ता है।
+                    <br>• <span class="ui-btn">Sync Joined Forums</span> — आपके अकाउंट ने जो भी सुपरग्रुप/फोरम पहले से जॉइन कर रखे हैं, उनके टॉपिक्स और Slowmode रूल्स को खुद इंपोर्ट करता है।
+                    <br>• <span class="ui-btn">Scan Restrictions</span> — सभी ग्रुप्स की लाइव परमिशन चेक करके उन्हें सही सेक्शन में बांटता है।
+                    <br>• <span class="ui-btn">Add Community</span> — <code>@username</code>, <code>t.me/...</code> या इनवाइट लिंक से नया ग्रुप जोड़ें।
+                    <br>• <span class="ui-btn">Bulk Topic Match</span> — सभी फोरम्स में एक साथ सही कैटेगरी (जैसे Instagram/Exchanges) के टॉपिक सेलेक्ट करें।</li>
+                  <li><strong>8 सेक्शन का मतलब:</strong>
+                    <br><code>All</code> (सब) • <code>Normal</code> (बिना किसी रोक-टोक वाले) • <code>Forums</code> (टॉपिक वाले) • <code>No-Fwd</code> (जहाँ फॉरवर्ड बंद है) • <code>No-Img</code> (जहाँ फोटो/मीडिया बंद है) • <code>Slow</code> (जिनमें टाइमर/Slowmode है) • <code>Group-Only</code> (कस्टम मैसेज वाले) • <code>Blocked/Paid</code> (जहाँ लिखना मना है या Telegram Stars लगते हैं)।</li>
+                </ul>`
+            },
+            {
+              id: "sec-terms", num: "07", tag: "स्क्रीन टेक्स्ट", title: "ग्रुप के अंदर लिखे हर शब्द का मतलब (Decoded)",
+              intro: "जब आप Groups & Limits में किसी ग्रुप पर क्लिक करते हैं, तो स्क्रीन पर दिखने वाली हर लाइन का असली मतलब यह है:",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">API Slowmode: 15m (या 0s)</div><div class="kv-val">ग्रुप एडमिन द्वारा Telegram पर लगाया गया आधिकारिक Slowmode टाइमर। बॉट इससे कम समय में मैसेज नहीं भेजता ताकि एरर न आए।</div></div>
+                  <div class="kv-row"><div class="kv-key">Rule Hint: 30m (या 0s)</div><div class="kv-val">ग्रुप के पिन किए गए मैसेज या बॉट वॉर्निंग से अपने आप पकड़ा गया नियम (जैसे "हर 30 मिनट में 1 विज्ञापन")।</div></div>
+                  <div class="kv-row"><div class="kv-key">Custom Override: Auto / 10s / 20m</div><div class="kv-val"><span class="ui-btn">Set Limit</span> से आपका सेट किया गया कस्टम टाइम। <code>Auto</code> रखने पर बॉट अपने हिसाब से चलता है; आप चाहें तो <code>1s</code>, <code>10s</code>, <code>20s</code>, <code>1m+</code> या <code>Custom</code> दबाकर अपना समय तय कर सकते हैं।</div></div>
+                  <div class="kv-row"><div class="kv-key">Extra Buffer: +60s (Buf 0s • Buf 15s • Buf 60s)</div><div class="kv-val">Slowmode खत्म होने के बाद सुरक्षित अतिरिक्त सेकंड्स। <strong>ख़ास बात:</strong> जब आप <code>1s</code> से <code>30s</code> तक का प्रीसेट दबाते हैं तो Buffer अपने आप <code>0s</code> हो जाता है ताकि ठीक 1s या 10s पर ही मैसेज जाए!</div></div>
+                  <div class="kv-row"><div class="kv-key">[API], [rule], [custom], [cycle], [auto-safe], [auto-hard]</div><div class="kv-val">लॉग्स और स्क्रीन में यह दिखाता है कि <em>किस नियम से</em> अगला समय तय हुआ (जैसे <code>Next: 15m 2s [API]</code> मतलब Slowmode लागू हुआ; <code>Next: 10s [auto-hard]</code> मतलब Auto Hard मोड से 10s सेट हुआ)।</div></div>
+                  <div class="kv-row"><div class="kv-key">[NoFwd->Txt] • [NoImg->Txt] • [Group-Only] • [Blocked] • [PaidStars]</div><div class="kv-val">ग्रुप की रिस्ट्रिक्शन टैग्स। <span class="ui-btn">Set Group Ad / Mode</span> में <span class="ui-btn">Detect Restrictions &amp; Activity</span> दबाने पर लाइव मेंबर्स, परमिशन और <code>msg/s</code> / <code>msgs/day</code> ट्रैफिक स्पीड अपडेट हो जाती है।</div></div>
+                </div>`
+            },
+            {
+              id: "sec-restrict", num: "08", tag: "रिस्ट्रिक्शन्स", title: "Group-Only Ad और रिस्ट्रिक्टेड ग्रुप्स कैसे चलते हैं",
+              intro: "बॉट खुद ही हर ग्रुप की रोक-टोक के अनुसार फैसला लेता है:",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Auto-Text (<code>[Auto-Text]</code>) फीचर:</strong> अगर किसी ग्रुप में Forward या Image बंद है और आपका Ad <strong>Forward</strong> मोड में है, तो बॉट पोस्ट का टेक्स्ट खुद निकालकर साफ Text मैसेज (<code>Send</code> मोड) में भेज देता है — कोई एरर नहीं आता!</li>
+                  <li><strong>"You can't forward message here, type your message for send in official this group":</strong> रिस्ट्रिक्टेड ग्रुप में <span class="ui-btn">Set Group Ad / Mode</span> → <span class="ui-btn">Set Custom Ad for This Group</span> खोलने पर यह संदेश दिखता है ताकि आप सिर्फ उसी ग्रुप के लिए अपना अलग टेक्स्ट Ad टाइप कर सकें।</li>
+                  <li><strong>Group-Only और Active Ads का अलग रहना:</strong> जिस ग्रुप में आप <strong>Group-Only Custom Ad</strong> सेव कर देते हैं, वह ग्रुप <strong>All Active Ads की लिस्ट से अपने आप बाहर हो जाता है</strong> — ताकि आपके ग्लोबल Ads उसे ओवरराइट न करें और डबल मैसेज न जाएं।</li>
+                  <li><strong>Blocked / Paid Stars ऑटो-बचाव:</strong> जिन ग्रुप्स में लिखना बंद है (Read-only) या Stars लगते हैं, वे <span class="badge b-red">Blocked/Paid</span> सेक्शन में चले जाते हैं ताकि लॉग्स में एरर न भरें। बाद में परमिशन मिलने पर <span class="ui-btn">Re-check / Unblock Group</span> दबा सकते हैं।</li>
+                </ul>`
+            },
+            {
+              id: "sec-auto", num: "09", tag: "ऑटोमेशन", title: "Auto Join और Auto Reply का सही उपयोग",
+              intro: "नए ग्रुप्स में ऑटोमैटिक जुड़ें और DM आने पर अपने आप क्लाइंट को जवाब दें:",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Join (ग्रुप्स और Addlists)</h4>
+                    <p>• <strong>Join groups:</strong> एक बार में <code>500</code> ग्रुप लिंक/यूज़रनेम या <code>.txt</code> फाइल भेजें।<br>• <strong>Join Add list:</strong> एक बार में <code>6</code> तक <code>t.me/addlist/...</code> फोल्डर लिंक भेजें — सारे चैट्स जुड़कर Groups &amp; Limits में सेव हो जाएंगे और फालतू फोल्डर साफ हो जाएंगे।</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Reply (DM रिप्लाई)</h4>
+                    <p>स्क्रीन पर लिखे <em>"Auto reply synchronize with Broadcast"</em> का मतलब है कि आपका सेट किया हुआ ऑटो-रिप्लाई <strong>तभी काम करेगा जब Broadcast (<span class="ui-btn">Run Ads</span>) चालू हो</strong>। Ads बंद करते ही Auto Reply भी पॉज़ हो जाता है ताकि अनचाहे रिप्लाई न जाएं।</p>
+                  </div>
+                </div>`
+            },
+            {
+              id: "sec-logs", num: "10", tag: "रिपोर्ट्स", title: "Log Group कैसे लगाएं और /details कैसे देखें",
+              intro: "बॉट की अपनी चैट को साफ रखते हुए लाइव डिलीवरी रिपोर्ट्स दूसरे ग्रुप में पाएं:",
+              html: `
+                <ul class="step-list" style="margin-bottom:10px;">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>बॉट को Admin बनाएं:</strong> अपना एक प्राइवेट Telegram ग्रुप/चैनल बनाएं और इस बॉट को उसमें <strong>Admin (Send Messages)</strong> परमिशन के साथ जोड़ें।</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>Chat ID जोड़ें:</strong> बॉट में <span class="ui-btn">Log Group</span> → <span class="ui-btn">Set Chat ID</span> दबाएं और उस ग्रुप की ID (<code>-100...</code>) या <code>@username</code> भेजें। वापस DM में लॉग्स पाने के लिए <span class="ui-btn">Reset to DM</span> दबाएं।</div></li>
+                </ul>
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Broadcast Log • Total Msg #1103</div><div class="kv-val">कुल कितने Ads जा चुके हैं, किस अकाउंट से, कौन-से Ad के नाम से और किस मोड में भेजे गए।</div></div>
+                  <div class="kv-row"><div class="kv-key">#12 here • Next: 10s [auto-hard]</div><div class="kv-val">दिखाता है कि <em>उस खास ग्रुप</em> में कुल कितनी बार Ad गया है और अगला मैसेज कितनी देर बाद जाएगा।</div></div>
+                  <div class="kv-row"><div class="kv-key">Summary: X Sent • Y Waiting • Z Skipped</div><div class="kv-val"><code>Sent</code> = सफलतापूर्वक गया; <code>Waiting</code> = SlowMode/FloodWait के कारण रुका; <code>Skipped</code> = बंद टॉपिक या Blocked/Paid में शिफ्ट हुआ।</div></div>
+                  <div class="kv-row"><div class="kv-key">/details कमांड</div><div class="kv-val">Log Group या बॉट चैट में कभी भी <code>/details</code> लिखकर भेजें — तुरंत पूरा लाइव स्टेटस, Active Ads और हर ग्रुप का मैसेज काउंट मिल जाएगा!</div></div>
+                </div>`
+            },
+            {
+              id: "sec-plans", num: "11", tag: "लिमिट्स", title: "प्लान्स और वैलिडिटी (Free Trial / PRO / VIP)",
+              intro: "सटीक अकाउंट्स, Ads स्लॉट्स, वैलिडिटी और मिनिमम टाइम जानने के लिए प्लान चुनें:",
+              isPlans: true
+            },
+            {
+              id: "sec-cmds", num: "12", tag: "कमांड्स और FAQ", title: "यूज़र कमांड्स, ऑटो UI रिफ्रेश और आम सवाल",
+              intro: "बॉट में इस्तेमाल होने वाले सभी यूज़र कमांड्स और ज़रूरी बातें:",
+              html: `
+                <div class="cmd-grid" style="margin-bottom:10px;">
+                  <div class="cmd-row"><code>/start</code><div class="cmd-desc">बॉट शुरू करें और नया Dashboard स्क्रीन खोलें</div></div>
+                  <div class="cmd-row"><code>/details</code><div class="cmd-desc">लाइव स्टेटस, Active Ads और हर ग्रुप के कुल मैसेज गिनती देखें (Log Group/DM)</div></div>
+                  <div class="cmd-row"><code>/cancel</code><div class="cmd-desc">किसी भी इनपुट (OTP, Ad सेटअप, कस्टम लिमिट, लिंक) को बीच में रद्द करें</div></div>
+                </div>
+                <ul class="bullet-list">
+                  <li><strong>पुराने बटन दबाने पर नया मेनू नीचे क्यों आ जाता है?</strong> अगर कोई नया मैसेज/अनाउंसमेंट नीचे आया हो, तो ऊपर वाले पुराने बटन पर टैप करते ही पुराना पैनल हटकर नया Dashboard नीचे आ जाता है ताकि आपको ऊपर स्क्रॉल न करना पड़े।</li>
+                  <li><strong>नेट बंद होने या क्रैश होने पर डेटा सुरक्षित रहेगा?</strong> हाँ — आपके अकाउंट्स, सेशंस, Ads, ग्रुप सेटिंग्स और टाइमर सब लोकल डेटाबेस और बैकअप में सुरक्षित रहते हैं और दोबारा शुरू होते ही वहीं से चलते हैं।</li>
+                  <li><strong>अकाउंट लॉगआउट कैसे करें?</strong> <span class="ui-btn">Accounts</span> में जाएं → अपना अकाउंट चुनें → <span class="ui-btn">Remove</span> दबाएं — सेशन तुरंत डिलीट और लॉगआउट हो जाएगा।</li>
+                </ul>`
+            }
+          ]
+        },
+        fr: {
+          brandTitle: "OUTREACH ADS • GUIDE UTILISATEUR",
+          brandSub: "Manuel Utilisateur Détaillé",
+          searchPlaceholder: "Rechercher (ex: Vitesse, Auto Hard, Slowmode, OTP, /details)...",
+          noResults: 'Aucun résultat pour "<strong id="emptyQuery"></strong>". Essayez un autre mot-clé.',
+          topBtn: "↑ Haut",
+          closeBtn: "FERMER & RETOURNER AU BOT",
+          toastMsg: "Astuce : Ouvrez ce guide à tout moment via le menu du bot",
+          hero: {
+            badge: "MANUEL COMPLET UTILISATEUR",
+            title: "Guide Complet Outreach Ads — Chaque Écran & Option Expliqués",
+            desc: "Apprenez à héberger vos comptes Telegram via le clavier OTP, configurer plusieurs annonces, accélérer l'envoi avec Auto Hard Mode (10s), comprendre chaque texte affiché à l'écran, créer des annonces Group-Only et lire vos logs /details.",
+            stats: [
+              { val: "Auto Hard 10s", lbl: "Mode Ultra Rapide" },
+              { val: "Jusqu'à 20 Ads", lbl: "Multi-Annonces" },
+              { val: "0 Spam d'Erreur", lbl: "Filtrage Intelligent" }
+            ]
+          },
+          footer: 'Besoin d’un plan PRO/VIP ou d’aide ? Support : <a href="https://t.me/kenganos" target="_blank">@kenganos</a> • Envoyez <code>/cancel</code> pour annuler toute saisie en cours.',
+          chips: [
+            { id: "sec-start", label: "Démarrage" },
+            { id: "sec-dash", label: "Textes Dashboard" },
+            { id: "sec-acc", label: "Comptes & OTP" },
+            { id: "sec-ads", label: "Annonces & Modes" },
+            { id: "sec-speed", label: "Accélérer l'Envoi" },
+            { id: "sec-groups", label: "Groupes & Couleurs" },
+            { id: "sec-terms", label: "Termes Groupes" },
+            { id: "sec-restrict", label: "Group-Only & Règles" },
+            { id: "sec-auto", label: "Auto Join & Réponse" },
+            { id: "sec-logs", label: "Logs & /details" },
+            { id: "sec-plans", label: "Forfaits" },
+            { id: "sec-cmds", label: "Commandes & FAQ" }
+          ],
+          plans: {
+            free: {
+              name: "Free Trial (Essai Gratuit)",
+              acc: "1",
+              ads: "3 Slots",
+              days: "3 Jours",
+              minInt: "5m",
+              note: "Activé automatiquement lors de votre premier /start. Permet d'héberger 1 compte Telegram alt, de tester 3 annonces et de suivre les logs en direct pendant 3 jours."
+            },
+            pro: {
+              name: "Forfait PRO",
+              acc: "6",
+              ads: "12 Slots",
+              days: "28 Jours",
+              minInt: "2m",
+              note: "Jusqu'à 6 comptes hébergés et 12 annonces actives (2 par compte) pendant 28 jours — parfait pour diffuser simultanément sur plusieurs comptes."
+            },
+            vip: {
+              name: "Forfait VIP",
+              acc: "10",
+              ads: "20 Slots",
+              days: "38 Jours",
+              minInt: "1m",
+              note: "Capacité maximale : 10 comptes et 20 annonces (2 par compte) pendant 38 jours, intervalle minimal d'une minute et rotation multi-comptes complète."
+            }
+          },
+          sections: [
+            {
+              id: "sec-start", num: "01", tag: "Démarrage", title: "Démarrer en 5 Étapes Faciles",
+              intro: "Passez de zéro à une diffusion active en moins de 3 minutes :",
+              html: `
+                <ul class="step-list">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>Démarrer &amp; Rejoindre :</strong> Envoyez <code>/start</code>. Si des canaux obligatoires sont demandés, rejoignez-les puis touchez <span class="ui-btn">Dashboard</span>.</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>Connecter un Compte :</strong> Touchez <span class="ui-btn">Add account</span> → entrez le numéro avec indicatif (ex : <code>+33612345678</code>) → tapez l'OTP via le clavier à l'écran → <span class="ui-btn">Verify OTP</span>.</div></li>
+                  <li class="step-item"><span class="step-badge">3</span><div class="step-body"><strong>Créer votre Annonce :</strong> Ouvrez <span class="ui-btn">Set Ads</span> / <span class="ui-btn">Manage Ads</span> → choisissez <strong>Send Ad</strong> (texte) ou <strong>Forward Ad</strong> (lien d'un post de canal avec médias/emojis).</div></li>
+                  <li class="step-item"><span class="step-badge">4</span><div class="step-body"><strong>Charger &amp; Scanner les Groupes :</strong> Ouvrez <span class="ui-btn">Groups &amp; Limits</span> → <span class="ui-btn">Load Presets</span> ou <span class="ui-btn">Sync Joined Forums</span> → touchez <span class="ui-btn">Scan Restrictions</span>.</div></li>
+                  <li class="step-item"><span class="step-badge">5</span><div class="step-body"><strong>Choisir la Vitesse &amp; Lancer :</strong> Dans <span class="ui-btn">Interval &amp; Delays</span>, sélectionnez <span class="ui-btn">Auto Safe Mode</span> ou <span class="ui-btn">Auto Hard Mode</span> puis touchez <span class="ui-btn">Run Ads</span> !</div></li>
+                </ul>`
+            },
+            {
+              id: "sec-dash", num: "02", tag: "Écran Accueil", title: "Chaque Texte du Dashboard Expliqué",
+              intro: "Signification exacte de toutes les lignes affichées sur le tableau de bord principal :",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Hosted Accounts: 1/10</div><div class="kv-val">Nombre de comptes Telegram connectés par rapport à la limite maximale de votre forfait. Touchez <span class="ui-btn">Accounts</span> pour gérer ou ajouter.</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisements: 3/20 (Mix / Rotate)</div><div class="kv-val">Nombre d'annonces créées vs emplacements disponibles, ainsi que le mode multi-annonces actif (<code>Mix / Rotate</code>, <code>All Parallel</code> ou <code>Single Primary</code>).</div></div>
+                  <div class="kv-row"><div class="kv-key">Advertisement status: running / stopped</div><div class="kv-val"><span class="badge b-green">running</span> = diffusion active ; <span class="badge b-red">stopped</span> = à l'arrêt. Touchez <span class="ui-btn">Run Ads</span> / <span class="ui-btn">Stop Ads</span>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Pacing: Auto Safe / Auto Hard (10s) / 5 minutes</div><div class="kv-val">Cadence d'envoi actuelle. Modifiable à tout moment via <span class="ui-btn">Interval &amp; Delays</span>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Active Ads (3): Promo A, Ad #2...</div><div class="kv-val">Liste les noms exacts de toutes les annonces actuellement activées.</div></div>
+                  <div class="kv-row"><div class="kv-key">Current plan: Free Trial / pro / vip</div><div class="kv-val">Affiche votre abonnement actif. Touchez <span class="ui-btn">Go Premium</span> pour voir les limites supérieures.</div></div>
+                </div>`
+            },
+            {
+              id: "sec-acc", num: "03", tag: "Comptes", title: "Comptes Hébergés (Clavier OTP, 2FA & Déconnexion)",
+              intro: "Les publications proviennent de vos propres comptes Telegram hébergés pour une intégration naturelle dans les groupes :",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Format du Numéro :</strong> Toujours au format international avec <code>+</code> (ex : <code>+33612345678</code>).</li>
+                  <li><strong>Pourquoi utiliser le Clavier OTP (et ne PAS taper dans le chat) :</strong> Si vous envoyez le code de connexion en texte dans Telegram, Telegram annule immédiatement le code par sécurité. Utilisez toujours les boutons <code>0–9</code> puis <span class="ui-btn">Verify OTP</span>.</li>
+                  <li><strong>Mot de Passe 2FA :</strong> S'il est activé, saisissez votre mot de passe cloud quand le bot le demande. Votre session est stockée chiffrée.</li>
+                  <li><strong>Signification des Statuts de Compte :</strong>
+                    <br>• <span class="badge b-green">Ready</span> = Connecté et prêt.
+                    <br>• <span class="badge b-amber">Paused</span> = Mis en pause par vous (touchez <span class="ui-btn">Activate</span> pour reprendre).
+                    <br>• <span class="badge b-red">Cooldown / FloodWait</span> = Limite temporaire Telegram sur ce compte ; le bot met uniquement ce compte en pause jusqu'à la fin du compte à rebours pendant que les autres continuent !</li>
+                  <li><strong>Principal / Déconnexion (<span class="ui-btn">Remove</span>) :</strong> Ouvrez un compte pour le définir comme <strong>Primary</strong>, le mettre en pause ou le déconnecter définitivement via <strong>Remove</strong>.</li>
+                </ul>`
+            },
+            {
+              id: "sec-ads", num: "04", tag: "Annonces", title: "Modes Send vs Forward & Multi-Ad",
+              intro: "Configurez plusieurs annonces avec noms, comptes et groupes cibles personnalisés :",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Mode Send Ad <span class="badge b-green">Texte Sûr</span></h4>
+                    <p>Envoie un nouveau texte enrichi à chaque cycle (gras, italique, liens, citations conservés). Activez <strong>Human behaviour</strong> pour rendre chaque envoi unique contre l'anti-spam. <em>Note : En mode Send, les emojis animés nécessitent Telegram Premium sur le compte expéditeur.</em></p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Mode Forward Ad <span class="badge b-blue">Média + Emojis</span></h4>
+                    <p>Collez le lien d'un post de canal public (<code>https://t.me/canal/123</code>). Transfère photos, vidéos et emojis animés même sans Premium sur vos comptes alt — avec extraction texte auto si le groupe bloque le transfert !</p>
+                  </div>
+                </div>
+                <div class="kv-list" style="margin-top:11px;">
+                  <div class="kv-row"><div class="kv-key">Rename Ad</div><div class="kv-val">Donnez un nom personnalisé à chaque slot (ex : <code>Insta Unban</code>) visible sur le Dashboard et dans les logs.</div></div>
+                  <div class="kv-row"><div class="kv-key">Acc: Auto / Compte dédié</div><div class="kv-val"><code>Auto</code> alterne entre tous vos comptes actifs, ou verrouillez l'annonce sur un seul compte via <span class="ui-btn">Acc</span>.</div></div>
+                  <div class="kv-row"><div class="kv-key">Groups: All Eligible vs Selected Only</div><div class="kv-val">Diffusez sur <code>All Eligible Groups</code> ou cochez manuellement vos groupes avec filtres. <em>Les groupes ayant une annonce Group-Only sont cachés ici.</em></div></div>
+                  <div class="kv-row"><div class="kv-key">3 Modes Multi-Ads : Mix vs All Parallel vs Single</div><div class="kv-val">• <strong>Mix / Rotate :</strong> Alterne vos annonces d'un groupe à l'autre.<br>• <strong>All Enabled Parallel :</strong> Chaque annonce active tourne indépendamment.<br>• <strong>Single Primary Ad :</strong> Seule l'annonce principale tourne.</div></div>
+                </div>`
+            },
+            {
+              id: "sec-speed", num: "05", tag: "Vitesse", title: "Comprendre les Délais & Accélérer l'Envoi",
+              intro: "Différence exacte entre Cycle Interval et Group Delay — et comment envoyer beaucoup plus vite :",
+              html: `
+                <div class="kv-list" style="margin-bottom:10px;">
+                  <div class="kv-row"><div class="kv-key">Qu'est-ce que "Cycle Interval" ?</div><div class="kv-val">Temps d'attente avant de republier dans <strong>le même groupe</strong> (lorsqu'il n'a ni Slowmode ni limite personnalisée).</div></div>
+                  <div class="kv-row"><div class="kv-key">Qu'est-ce que "Group Delay" (Send / Forward delay) ?</div><div class="kv-val">Pause entre <strong>Groupe A → Groupe B</strong>. Avec <code>30sec</code> de délai Forward, vous envoyez ~2 messages/min ; avec <code>2sec</code> ou les modes Auto, vous couvrez vos groupes en quelques secondes !</div></div>
+                </div>
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Safe Mode <span class="badge b-green">Équilibré</span></h4>
+                    <p>Adapte automatiquement un délai sûr (<code>2–12s</code>) selon le nombre de groupes et de comptes tout en respectant les marges de Slowmode.</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Hard Mode <span class="badge b-amber">Ultra Rapide (10s)</span></h4>
+                    <p>Envoie toutes les <code>1–2s</code> entre groupes pour couvrir tous les groupes sans limite en moins d'une minute, puis répète toutes les <strong><code>10s</code></strong> ! Les groupes avec Slowmode gardent leur limite exacte (+2s).</p>
+                  </div>
+                </div>
+                <div class="callout callout-tip"><strong>3 Astuces pour Booster la Vitesse :</strong><br>
+                1. Dans <span class="ui-btn">Interval &amp; Delays</span>, activez <span class="ui-btn">Auto Hard Mode</span> (répétition 10s sans attente inutile).<br>
+                2. Dans un groupe précis → <span class="ui-btn">Set Limit</span> → touchez <span class="ui-btn">1s</span> ou <span class="ui-btn">10s</span> (Buffer réglé sur 0s automatiquement).<br>
+                3. Ajoutez plusieurs comptes alt — ils diffusent en parallèle !</div>`
+            },
+            {
+              id: "sec-groups", num: "06", tag: "Groupes", title: "Groupes, Couleurs & 8 Sections par Restrictions",
+              intro: "Comprenez chaque couleur, outil d'importation et filtre dans Groups & Limits :",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Signification des Couleurs :</strong>
+                    <br>• <span class="badge b-green">Vert</span> = Groupe activé / Sujet sélectionné (l'annonce y sera envoyée).
+                    <br>• <span class="badge b-blue">Bleu</span> = Sujet de forum non sélectionné (touchez pour l'activer en vert).
+                    <br>• <span class="badge b-red">Rouge / [Locked]</span> = Groupe désactivé ou sujet fermé par les admins (ignoré).</li>
+                  <li><strong>Boutons Principaux :</strong>
+                    <br>• <span class="ui-btn">Load Presets</span> — Charge la liste préconfigurée de places de marché.
+                    <br>• <span class="ui-btn">Sync Joined Forums</span> — Importe les supergroupes/forums déjà rejoints + leurs Slowmodes &amp; règles épinglées.
+                    <br>• <span class="ui-btn">Scan Restrictions</span> — Vérifie les permissions réelles de tous les groupes et les trie par section.
+                    <br>• <span class="ui-btn">Bulk Topic Match</span> — Sélectionne d'un coup les bons sujets sur tous vos forums.</li>
+                  <li><strong>Les 8 Sections :</strong> <code>All</code> • <code>Normal</code> (sans restriction) • <code>Forums</code> • <code>No-Fwd</code> (transfert bloqué) • <code>No-Img</code> (médias bloqués) • <code>Slow</code> (avec délai/Slowmode) • <code>Group-Only</code> (message dédié) • <code>Blocked/Paid</code> (lecture seule ou Stars payantes).</li>
+                </ul>`
+            },
+            {
+              id: "sec-terms", num: "07", tag: "Textes Écran", title: "Décoder Tous les Termes de l'Écran Groupe",
+              intro: "Voici ce que signifie chaque champ lorsque vous ouvrez les détails d'un groupe :",
+              html: `
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">API Slowmode: 15m (ou 0s)</div><div class="kv-val">Slowmode officiel activé par les admins Telegram du groupe.</div></div>
+                  <div class="kv-row"><div class="kv-key">Rule Hint: 30m (ou 0s)</div><div class="kv-val">Délai détecté automatiquement dans les règles épinglées ou les avertissements de bots modérateurs.</div></div>
+                  <div class="kv-row"><div class="kv-key">Custom Override: Auto / 10s / 20m</div><div class="kv-val">Votre minuterie personnelle via <span class="ui-btn">Set Limit</span> (<code>1s</code>, <code>10s</code>, <code>20s</code>, <code>1m+</code> ou <code>Auto</code>).</div></div>
+                  <div class="kv-row"><div class="kv-key">Extra Buffer: +60s (Buf 0s • Buf 15s • Buf 60s)</div><div class="kv-val">Secondes de sécurité ajoutées au délai. Choisir un bouton <code>1s–30s</code> met le Buffer à <code>0s</code> automatiquement pour une cadence exacte !</div></div>
+                  <div class="kv-row"><div class="kv-key">[API], [rule], [custom], [cycle], [auto-safe], [auto-hard]</div><div class="kv-val">Indique quelle règle a fixé l'intervalle affiché dans vos logs (ex : <code>Next: 15m 2s [API]</code> = Slowmode du groupe ; <code>Next: 10s [auto-hard]</code> = Auto Hard 10s).</div></div>
+                  <div class="kv-row"><div class="kv-key">[NoFwd->Txt] • [NoImg->Txt] • [Group-Only] • [Blocked] • [PaidStars]</div><div class="kv-val">Badges de restrictions. Touchez <span class="ui-btn">Detect Restrictions &amp; Activity</span> pour actualiser membres, restrictions et trafic (<code>msg/s</code>, <code>msgs/day</code>).</div></div>
+                </div>`
+            },
+            {
+              id: "sec-restrict", num: "08", tag: "Règles", title: "Annonces Group-Only & Filtrage des Erreurs",
+              intro: "Chaque groupe applique ses propres règles afin d'éviter doublons et erreurs :",
+              html: `
+                <ul class="bullet-list">
+                  <li><strong>Auto-Text (<code>[Auto-Text]</code>) :</strong> Sur les groupes <code>No-Fwd</code> ou <code>No-Img</code>, vos Forward Ads extraient automatiquement la légende texte et publient en mode Send sans média !</li>
+                  <li><strong>Message "You can't forward message here, type your message for send in official this group" :</strong> Affiché dans <span class="ui-btn">Set Custom Ad for This Group</span> pour rédiger un message texte dédié à ce groupe précis.</li>
+                  <li><strong>Exclusion Group-Only :</strong> Tout groupe configuré en <strong>Group-Only Custom Ad</strong> est <strong>automatiquement retiré de All Active Ads</strong> pour qu'il ne reçoive jamais de doublons !</li>
+                  <li><strong>Blocked / Paid Stars :</strong> Les groupes en lecture seule ou à étoiles payantes passent en <span class="badge b-red">Blocked/Paid</span> et ne génèrent plus d'erreurs. Touchez <span class="ui-btn">Re-check / Unblock Group</span> si les droits changent.</li>
+                </ul>`
+            },
+            {
+              id: "sec-auto", num: "09", tag: "Croissance", title: "Auto Join & Auto Reply Synchronisé",
+              intro: "Rejoignez de nouveaux groupes en masse et répondez automatiquement en privé :",
+              html: `
+                <div class="grid-2">
+                  <div class="sub-card">
+                    <h4>Auto Join (Groupes &amp; Addlists)</h4>
+                    <p>Jusqu'à <code>500</code> liens/pseudos (ou fichier <code>.txt</code>), ou <code>6</code> liens de dossiers (<code>t.me/addlist/...</code>). Tous les chats rejoints sont synchronisés automatiquement.</p>
+                  </div>
+                  <div class="sub-card">
+                    <h4>Auto Reply (DM)</h4>
+                    <p>Le message <em>"Auto reply synchronize with Broadcast"</em> signifie que la réponse auto ne fonctionne <strong>que pendant que Run Ads est actif</strong> — dès que vous arrêtez la campagne, elle se met en pause !</p>
+                  </div>
+                </div>`
+            },
+            {
+              id: "sec-logs", num: "10", tag: "Rapports", title: "Groupe de Logs & Commande /details",
+              intro: "Configurez un groupe privé pour suivre chaque envoi en temps réel :",
+              html: `
+                <ul class="step-list" style="margin-bottom:10px;">
+                  <li class="step-item"><span class="step-badge">1</span><div class="step-body"><strong>Ajouter le Bot en Admin :</strong> Ajoutez ce bot comme <strong>Administrateur</strong> dans votre groupe privé de logs (droit d'envoi).</div></li>
+                  <li class="step-item"><span class="step-badge">2</span><div class="step-body"><strong>Enregistrer l'ID :</strong> Dans <span class="ui-btn">Log Group</span> → <span class="ui-btn">Set Chat ID</span>, envoyez l'ID (<code>-100...</code>) ou <code>@username</code> (ou <span class="ui-btn">Reset to DM</span> pour revenir en privé).</div></li>
+                </ul>
+                <div class="kv-list">
+                  <div class="kv-row"><div class="kv-key">Broadcast Log • Total Msg #1103</div><div class="kv-val">Compteur global de messages envoyés + comptes, noms des annonces et mode utilisé.</div></div>
+                  <div class="kv-row"><div class="kv-key">#12 here • Next: 10s [auto-hard]</div><div class="kv-val">Nombre exact d'envois dans <em>ce groupe précis</em> et délai avant le prochain passage.</div></div>
+                  <div class="kv-row"><div class="kv-key">Commande /details</div><div class="kv-val">Envoyez <code>/details</code> dans votre Log Group ou au bot pour voir le bilan complet par groupe à tout moment !</div></div>
+                </div>`
+            },
+            {
+              id: "sec-plans", num: "11", tag: "Forfaits", title: "Forfaits & Capacités (Free Trial / PRO / VIP)",
+              intro: "Sélectionnez un onglet pour consulter le détail de chaque offre :",
+              isPlans: true
+            },
+            {
+              id: "sec-cmds", num: "12", tag: "Commandes & FAQ", title: "Commandes Utilisateur & Questions Fréquentes",
+              intro: "Commandes disponibles et réponses rapides :",
+              html: `
+                <div class="cmd-grid" style="margin-bottom:10px;">
+                  <div class="cmd-row"><code>/start</code><div class="cmd-desc">Ouvrir l'accueil et le Dashboard principal</div></div>
+                  <div class="cmd-row"><code>/details</code><div class="cmd-desc">Voir le statut en direct, les annonces et le total par groupe</div></div>
+                  <div class="cmd-row"><code>/cancel</code><div class="cmd-desc">Annuler n'importe quelle saisie en cours</div></div>
+                </div>
+                <ul class="bullet-list">
+                  <li><strong>Pourquoi un clic sur un ancien bouton déplace le menu en bas ?</strong> Après une annonce globale, cliquer un ancien bouton supprime l'ancien menu et affiche un Dashboard neuf en bas pour éviter de remonter toute la discussion.</li>
+                  <li><strong>Mes données restent-elles si la connexion coupe ?</strong> Oui, vos comptes, annonces, réglages et compteurs sont sauvegardés localement avec sauvegardes automatiques.</li>
+                  <li><strong>Comment déconnecter un compte Telegram ?</strong> Allez dans <span class="ui-btn">Accounts</span> → choisissez le compte → touchez <span class="ui-btn">Remove</span>.</li>
+                </ul>`
+            }
+          ]
+        }
+      };
+
+      const PLAN_LABELS = {
+        en: { acc: "Accounts", ads: "Ad Slots", days: "Validity", min: "Min Cycle" },
+        hi: { acc: "अकाउंट्स", ads: "Ad स्लॉट्स", days: "वैलिडिटी", min: "मिनिमम टाइम" },
+        fr: { acc: "Comptes", ads: "Annonces", days: "Validité", min: "Cycle Min" }
+      };
+
+      function detectInitialLang() {
+        try {
+          const saved = localStorage.getItem("outreach_guide_lang");
+          if (saved && I18N[saved]) return saved;
+        } catch (_) {}
+        const raw = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "en").toLowerCase();
+        if (raw.startsWith("hi")) return "hi";
+        if (raw.startsWith("fr")) return "fr";
+        return "en";
+      }
+
+      let curLang = detectInitialLang();
+      let curPlan = "free";
+
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+      const chipsRail = document.getElementById("chipsRail");
+      const heroCard = document.getElementById("heroCard");
+      const cardsStack = document.getElementById("cardsStack");
+      const emptyState = document.getElementById("emptyState");
+      const footerCard = document.getElementById("footerCard");
+      const closeBtn = document.getElementById("closeBtn");
+      const topBtn = document.getElementById("topBtn");
+      const toast = document.getElementById("toast");
+      const uiBrandTitle = document.getElementById("uiBrandTitle");
+      const uiBrandSub = document.getElementById("uiBrandSub");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function renderPlansBlock(dict) {
+        const pl = dict.plans[curPlan];
+        const lbl = PLAN_LABELS[curLang];
+        return `
+          <div class="plans-tabs">
+            <button class="plan-tab ${curPlan === "free" ? "active" : ""}" data-plan="free" type="button">Free Trial</button>
+            <button class="plan-tab ${curPlan === "pro" ? "active" : ""}" data-plan="pro" type="button">PRO</button>
+            <button class="plan-tab ${curPlan === "vip" ? "active" : ""}" data-plan="vip" type="button">VIP</button>
+          </div>
+          <div class="plan-panel" id="planPanel">
+            <strong style="font-size:14.5px;color:#34d399;">${pl.name}</strong>
+            <div class="plan-metrics">
+              <div class="pm-box"><div class="pm-v">${pl.acc}</div><div class="pm-k">${lbl.acc}</div></div>
+              <div class="pm-box"><div class="pm-v">${pl.ads}</div><div class="pm-k">${lbl.ads}</div></div>
+              <div class="pm-box"><div class="pm-v">${pl.days}</div><div class="pm-k">${lbl.days}</div></div>
+              <div class="pm-box"><div class="pm-v">${pl.minInt}</div><div class="pm-k">${lbl.min}</div></div>
+            </div>
+            <p style="margin:4px 0 0;font-size:12.8px;color:var(--text-secondary);">${pl.note}</p>
+          </div>`;
+      }
+
+      function renderAll() {
+        const dict = I18N[curLang];
+        document.documentElement.lang = curLang;
+        uiBrandTitle.textContent = dict.brandTitle;
+        uiBrandSub.textContent = dict.brandSub;
+        searchInput.placeholder = dict.searchPlaceholder;
+        topBtn.textContent = dict.topBtn;
+        closeBtn.textContent = dict.closeBtn;
+        emptyState.innerHTML = dict.noResults;
+        footerCard.innerHTML = dict.footer;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === curLang);
+        });
+
+        chipsRail.innerHTML = dict.chips
+          .map((c, idx) => `<a class="chip ${idx === 0 ? "active" : ""}" href="#${c.id}">${c.label}</a>`)
+          .join("");
+
+        heroCard.innerHTML = `
+          <div class="hero-badge"><span class="hero-dot"></span>${dict.hero.badge}</div>
+          <h1 class="hero-title">${dict.hero.title}</h1>
+          <p class="hero-desc">${dict.hero.desc}</p>
+          <div class="hero-stats">
+            ${dict.hero.stats
+              .map((s) => `<div class="stat-box"><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div>`)
+              .join("")}
+          </div>`;
+
+        cardsStack.innerHTML = dict.sections
+          .map((sec) => {
+            const inner = sec.isPlans ? renderPlansBlock(dict) : sec.html;
+            return `
+              <article class="section-card" id="${sec.id}">
+                <div class="sec-head">
+                  <div class="sec-head-left">
+                    <span class="sec-num">${sec.num}</span>
+                    <h2 class="sec-title">${sec.title}</h2>
+                  </div>
+                  <span class="sec-tag">${sec.tag}</span>
+                </div>
+                <p class="sec-intro">${sec.intro}</p>
+                ${inner}
+              </article>`;
+          })
+          .join("");
+
+        bindChips();
+        bindPlanTabs();
+        filterSections();
+      }
+
+      function bindChips() {
+        const chips = Array.from(document.querySelectorAll(".chip"));
+        chips.forEach((chip) => {
+          chip.addEventListener("click", () => {
+            if (searchInput.value.trim()) {
+              searchInput.value = "";
+              filterSections();
+            }
+            chips.forEach((c) => c.classList.remove("active"));
+            chip.classList.add("active");
+            chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          });
+        });
+      }
+
+      function bindPlanTabs() {
+        document.querySelectorAll(".plan-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            curPlan = tab.dataset.plan;
+            const secEl = document.getElementById("sec-plans");
+            if (secEl) {
+              const oldIntro = secEl.querySelector(".sec-intro");
+              const oldTabs = secEl.querySelector(".plans-tabs");
+              const oldPanel = secEl.querySelector("#planPanel");
+              if (oldTabs) oldTabs.remove();
+              if (oldPanel) oldPanel.remove();
+              if (oldIntro) oldIntro.insertAdjacentHTML("afterend", renderPlansBlock(I18N[curLang]));
+              bindPlanTabs();
+            }
+            if (tg && tg.HapticFeedback) {
+              try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+            }
+          });
+        });
+      }
+
+      function updateProgressAndActiveChip() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        progressFill.style.width = pct + "%";
+
+        const cards = Array.from(document.querySelectorAll(".section-card"));
+        const chips = Array.from(document.querySelectorAll(".chip"));
+        let activeId = null;
+        const anchorY = window.scrollY + 190;
+        for (const card of cards) {
+          if (!card.classList.contains("hidden") && card.offsetTop <= anchorY) {
+            activeId = card.id;
+          }
+        }
+        if (activeId) {
+          chips.forEach((chip) => {
+            chip.classList.toggle("active", chip.getAttribute("href") === "#" + activeId);
+          });
+        }
+      }
+
+      function filterSections() {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearch.classList.toggle("visible", q.length > 0);
+        const cards = Array.from(document.querySelectorAll(".section-card"));
+        let visibleCount = 0;
+        for (const card of cards) {
+          const text = card.textContent.toLowerCase();
+          const show = !q || text.includes(q);
+          card.classList.toggle("hidden", !show);
+          if (show) visibleCount++;
+        }
+        emptyState.classList.toggle("visible", visibleCount === 0);
+        const eq = document.getElementById("emptyQuery");
+        if (eq) eq.textContent = searchInput.value.trim();
+        updateProgressAndActiveChip();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.lang;
+          if (!next || next === curLang || !I18N[next]) return;
+          curLang = next;
+          try { localStorage.setItem("outreach_guide_lang", next); } catch (_) {}
+          if (tg && tg.HapticFeedback) {
+            try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+          }
+          renderAll();
+        });
+      });
+
+      searchInput.addEventListener("input", filterSections);
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        filterSections();
+        searchInput.focus();
+      });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      closeBtn.addEventListener("click", () => {
+        if (tg && typeof tg.close === "function" && tg.platform && tg.platform !== "unknown") {
+          try { tg.close(); return; } catch (_) {}
+        }
+        showToast(I18N[curLang].toastMsg);
+      });
+
+      window.addEventListener("scroll", updateProgressAndActiveChip, { passive: true });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
